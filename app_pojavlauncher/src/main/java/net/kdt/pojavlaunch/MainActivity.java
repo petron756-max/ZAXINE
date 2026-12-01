@@ -142,6 +142,13 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         if (Tools.hasTouchController(new File(gameDirPath)) || LauncherPreferences.PREF_FORCE_ENABLE_TOUCHCONTROLLER) {
             TouchControllerUtils.initialize(this, touchControllerInputView);
         }
+        private void openControlLayoutPicker() {
+    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+    intent.addCategory(Intent.CATEGORY_OPENABLE);
+    intent.setType("application/json");
+
+    startActivityForResult(intent, 2);
+}
         if (LauncherPreferences.PREF_GAMEPAD_FORCEDSDL_PASSTHRU) {
             CallbackBridge.notifyLauncher(CallbackBridge.NOTIF_TYPE_SDL, CallbackBridge.ACTION_INIT_LAUNCHER_INTEGRATION);
         }
