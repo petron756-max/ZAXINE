@@ -142,13 +142,6 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         if (Tools.hasTouchController(new File(gameDirPath)) || LauncherPreferences.PREF_FORCE_ENABLE_TOUCHCONTROLLER) {
             TouchControllerUtils.initialize(this, touchControllerInputView);
         }
-        private void openControlLayoutPicker() {
-    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-    intent.addCategory(Intent.CATEGORY_OPENABLE);
-    intent.setType("application/json");
-
-    startActivityForResult(intent, 2);
-}
         if (LauncherPreferences.PREF_GAMEPAD_FORCEDSDL_PASSTHRU) {
             CallbackBridge.notifyLauncher(CallbackBridge.NOTIF_TYPE_SDL, CallbackBridge.ACTION_INIT_LAUNCHER_INTEGRATION);
         }
@@ -221,7 +214,13 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         //Now, attach to the service. The game will only start when this happens, to make sure that we know the right state.
         bindService(gameServiceIntent, this, 0);
     }
+private void openControlLayoutPicker() {
+    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+    intent.addCategory(Intent.CATEGORY_OPENABLE);
+    intent.setType("application/json");
 
+    startActivityForResult(intent, 2);
+}
     protected void initLayout(int resId) {
         setContentView(resId);
         bindValues();
