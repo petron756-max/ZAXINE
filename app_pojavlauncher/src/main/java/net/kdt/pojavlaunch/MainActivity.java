@@ -163,7 +163,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 case 0: mControlLayout.addControlButton(new ControlData("New")); break;
                 case 1: mControlLayout.addDrawer(new ControlDrawerData()); break;
                 case 2: mControlLayout.addJoystickButton(new ControlJoystickData()); break;
-                case 3: mControlLayout.openLoadDialog(); break;
+                case 3: openControlLayoutPicker(); break;
                 case 4: mControlLayout.openSaveDialog(this); break;
                 case 5: mControlLayout.openSetDefaultDialog(); break;
                 case 6: mControlLayout.openExitDialog(this);
