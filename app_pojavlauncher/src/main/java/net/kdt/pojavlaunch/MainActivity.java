@@ -419,8 +419,55 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+
+    if (requestCode == 2 && resultCode == Activity.RESULT_OK && data != null) {
+        Uri uri = data.getData();
+
+        if (uri != null) {
+            try {
+                java.io.InputStream input = getContentResolver().openInputStream(uri);
+
+                if (input == null) {
+                    throw new IOException("Unable to open selected file");
+                }
+
+                java.io.File tempFile = new java.io.File(getCacheDir(), "imported_controls.json");
+
+                try (java.io.FileOutputStream output = new java.io.FileOutputStream(tempFile)) {
+                    byte[] buffer = new byte[8192];
+                    int length;
+
+                    while ((length = input.read(buffer)) != -1) {
+                        output.write(buffer, 0, length);
+                    }
+                }
+
+                input.close();
+
+                mControlLayout.loadLayout(tempFile.getAbsolutePath());
+
+                Toast.makeText(this, "Control layout imported!", Toast.LENGTH_SHORT).show();
+
+            } catch (Exception e) {
+                Tools.showError(this, e);
+            }
+        }
+
+        return;
+    }
+
+    if (requestCode == 1 && resultCode == Activity.RESULT_OK) {
+        if(!Tools.checkStorageRoot(this)) return;
+        LauncherPreferences.loadPreferences(getApplicationContext());
+        try {
+            mControlLayout.loadLayout(LauncherPreferences.PREF_DEFAULTCTRL_PATH);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
 
         if (requestCode == 1 && resultCode == Activity.RESULT_OK) {
             // Reload PREF_DEFAULTCTRL_PATH
